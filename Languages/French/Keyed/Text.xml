@@ -2,11 +2,11 @@
 <LanguageData>
   <SMU.CurrentUpdates>{0} mods mis à jour</SMU.CurrentUpdates>
   <SMU.CurrentUpdate>{0} mod mis à jour</SMU.CurrentUpdate>
-  <SMU.ModListTitle>{0} mods mis à jour depuis le {1}</SMU.ModListTitle>
-  <SMU.Changenotes>Notes de mise à jour</SMU.Changenotes>
-  <SMU.LogSave>Aucune sauvegarde précédente trouvée : impossible d'afficher les mises à jour des mods.</SMU.LogSave>
-  <SMU.LogMessage>{0} mises à jour de mods trouvées depuis la sauvegarde du {1}</SMU.LogMessage>
-  <SMU.LogMessageNone>Aucune mise à jour de mod trouvée depuis la sauvegarde du {0}</SMU.LogMessageNone>
+  <SMU.ModListTitle>{0} mods mis à jour depuis {1}</SMU.ModListTitle>
+  <SMU.Changenotes>Notes de version</SMU.Changenotes>
+  <SMU.LogSave>Aucune sauvegarde précédente : impossible d'afficher les mises à jour des mods.</SMU.LogSave>
+  <SMU.LogMessage>{0} mises à jour de mods depuis la sauvegarde du {1}</SMU.LogMessage>
+  <SMU.LogMessageNone>Aucune mise à jour de mod depuis la sauvegarde du {0}</SMU.LogMessageNone>
   <SMU.SteamMod>Mod chargé depuis le dossier des mods Steam</SMU.SteamMod>
   <SMU.LocalMod>Mod chargé depuis le dossier local des mods</SMU.LocalMod>
   <SMU.CurrentModVersion>Version du mod installée : {0}</SMU.CurrentModVersion>
@@ -14,12 +14,12 @@
   <SMU.CheckAllTT>Vérifie aussi les mods désactivés, pas seulement les mods activés. Le traitement peut être plus long si vous êtes abonné à beaucoup de mods.</SMU.CheckAllTT>
   <SMU.CheckingAll>Vérification de tous les mods installés</SMU.CheckingAll>
   <SMU.CheckingEnabled>Vérification des mods activés seulement</SMU.CheckingEnabled>
-  <SMU.ScanningUpdatedMods>Analyse des mods mis à jour</SMU.ScanningUpdatedMods>
+  <SMU.ScanningUpdatedMods>Recherche des mods mis à jour</SMU.ScanningUpdatedMods>
   <SMU.CheckOnline>Vérifier en ligne</SMU.CheckOnline>
-  <SMU.CheckOnlineTT>Se connecte à Steam pour récupérer la description à jour et la date exacte de mise à jour du mod</SMU.CheckOnlineTT>
+  <SMU.CheckOnlineTT>Se connecte à Steam pour obtenir la description à jour et la date exacte de mise à jour du mod</SMU.CheckOnlineTT>
   <SMU.GameUpdated>RimWorld mis à jour</SMU.GameUpdated>
   <SMU.OrderByDate>Trier par date de mise à jour</SMU.OrderByDate>
   <SMU.OrderByDateTT>Trie la liste par date de mise à jour de chaque mod plutôt que par ordre alphabétique</SMU.OrderByDateTT>
-  <SMU.preferOverlay>Préférer l'overlay Steam pour les liens</SMU.preferOverlay>
-  <SMU.preferOverlaytt>Ouvre la page d'un mod dans l'overlay Steam plutôt que dans le navigateur par défaut</SMU.preferOverlaytt>
+  <SMU.preferOverlay>Ouvrir les liens dans l'overlay Steam</SMU.preferOverlay>
+  <SMU.preferOverlaytt>La page d'un mod s'ouvre de préférence dans l'overlay Steam plutôt que dans le navigateur par défaut</SMU.preferOverlaytt>
 </LanguageData>
