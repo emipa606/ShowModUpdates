@@ -1,47 +1,62 @@
-# Copilot Instructions: Show Mod Updates
+# GitHub Copilot Instructions for Show Mod Updates
 
 ## Mod Overview and Purpose
 
-**Mod Name:** Show Mod Updates  
-**Mod Description:** Show Mod Updates is a mod for RimWorld designed to keep players informed about changes to their active mods. Whenever you load your game, the mod checks which mods have been updated since your last saved game. It displays a list of these updated mods, along with links to their Steam Workshop pages, changelogs, or any other proprietary links specified by the mod authors. This feature is especially useful for identifying what might be causing new issues or changes in gameplay following updates.
-
-Additionally, the mod detects updates to RimWorld itself. Users can configure it to check all installed mods—not just those currently enabled—and opt to fetch mod information directly from Steam. The mod also includes a setting that allows players to sort the mod list by update date.
-
-In the unfortunate event of a game crash before the update list can be viewed, the mod logs the details of any changed mods to the game's debug log.
+Show Mod Updates is a mod for RimWorld that adds information about which mods have been updated since the last time you saved your game. It checks for updates both for active mods and for RimWorld itself.
 
 ## Key Features and Systems
 
-1. **Mod Update Detection:** Scans and identifies mods that have been updated since the last game save.
-2. **Link Display:** Provides links to the Steam Workshop, changelogs, and Discord where applicable.
-3. **Local vs. Steam Folder Indicator:** Displays icons to show whether mods are located in the local mod folder or the Steam mod folder.
-4. **Settings Control:** Users can choose to check all mods or only enabled ones, fetch mod info from Steam, and sort mod lists by update date.
-5. **Crash Log Entries:** Captures mod update information in the log if a crash occurs, ensuring no information is lost.
-6. **Localization Support:** Features updates like Chinese translation for broader accessibility.
+- **Update Check**: On startup, the mod checks for updates to the active mods and RimWorld based on the most recent save. If you load an older save, it rescans based on that save.
+- **Mod List**: Displays a list of updated mods with links to Steam, changelog, or other defined links. Discord links are also shown if available.
+- **Mod Location**: Indicates if the mod is in the local mod folder or the Steam folder.
+- **All Installed Mods Check**: Allows checking all installed mods instead of just enabled mods.
+- **Online Mod Info**: Fetches mod info from Steam.
+- **Sort by Update Date**: Sorts the mod list by update date.
+- **Game Log Backup**: Logs a list of changed mods in the game log in case of a crash before you can show the window.
 
 ## Coding Patterns and Conventions
 
-- **C# Structure:** The code is organized into multiple classes, each with a specific responsibility, following SOLID principles.
-- **Naming Conventions:** Types and members are clearly named to reflect their functionality (e.g., `ShowModUpdatesMod`, `PopulateLinks`).
-- **Modular Code:** Code is divided into logically separated files, each dealing with different aspects of functionality.
+- **C# Files**: The mod consists of 8 C# files, with each file containing a single class. The classes are named according to their functionality, such as `Dialog_ModUpdates`, `OptionListingUtility_DrawOptionListing`, etc.
+- **XML Files**: The mod uses 1 XML file for its definitions, located in the `Defs` folder. The file is named `UpdateInfo.xml` and contains a single `TabulaRasa.UpdateDef` definition.
+- **Harmony Patches**: The mod uses Harmony patches to modify the behavior of certain RimWorld methods. The patches are located in the `HarmonyPatches` folder and are named according to the method they patch.
+- **ModWithUpdateInfo Class**: This class is used to store information about each mod, such as its name, version, and links. It has a `PopulateLinks` method that populates these links based on the mod's description.
 
 ## XML Integration
 
-- **Defs Management:** The mod uses an XML file, `UpdateInfo.xml`, located in the Defs directory (`1.6/Defs/UpdateInfo.xml`), to define and load update info-related configurations.
-- **XML Schema:** The XML structure adheres to RimWorld's modding standards with custom def types for ease of integration and data management.
+The mod uses a single XML file for its definitions, located in the `Defs` folder. The file is named `UpdateInfo.xml` and contains a single `TabulaRasa.UpdateDef` definition. This definition is used to store information about the mod, such as its name, version, and links.
 
 ## Harmony Patching
 
-- **Patch Files:** The mod uses Harmony for method patching to enhance or alter existing gameplay functionality without direct modification.
-- **Postfixes:** Defined in files like `OptionListingUtility_DrawOptionListing_Postfix.cs`, offering a way to extend existing methods in RimWorld after their original code is executed.
+The mod uses Harmony patches to modify the behavior of certain RimWorld methods. The patches are located in the `HarmonyPatches` folder and are named according to the method they patch. The following are the Harmony patches used in the mod:
+
+- `OptionListingUtility_DrawOptionListing`: Patches the `DrawOptionListing` method to add a new option for checking all installed mods.
+- `SavedGameLoaderNow_LoadGameFromSaveFileNow`: Patches the `LoadGameFromSaveFileNow` method to check for updates when loading a game.
+- `Widgets_ButtonText`: Patches the `ButtonText` method to add a new button for showing the mod list.
 
 ## Suggestions for Copilot
 
-- **Code Completion:** Copilot can be used to generate boilerplate C# code and XML templates based on existing coding patterns used in the project. This includes class structures, method signatures, and Harmony patches.
-- **Error Handling:** Suggest Copilot to provide code snippets for improved error handling to ensure mod stability.
-- **Localization Support:** Utilize Copilot for generating localization keys and templates, facilitating translation features.
-- **XML Handling:** Copilot can help in generating well-formed XML files in accordance with RimWorld's schema when adding new definitions or settings.
+- **C# Snippets**: Add snippets for the following common tasks:
 
-In summary, the Show Mod Updates mod is a valuable tool for any RimWorld player looking to keep track of mod updates effortlessly, enhancing gameplay stability and customization through transparent mod management.
+    - Creating a new dialog class
+    - Creating a new Harmony patch
+    - Adding a new mod link
+
+- **XML Snippets**: Add snippets for the following common tasks:
+
+    - Creating a new `TabulaRasa.UpdateDef` definition
+    - Adding a new mod link to a definition
+
+- **Code Formatting**: Add a code formatter that follows the conventions used in the mod, such as naming classes and methods according to their functionality and using PascalCase for class names and camelCase for method names.
+
+- **Documentation**: Add documentation for the following common tasks:
+
+    - Creating a new dialog class
+    - Creating a new Harmony patch
+    - Adding a new mod link
+
+- **Testing**: Add a testing framework that allows testing the mod's functionality, such as checking for updates when loading a game or showing the mod list.
+
+By following these instructions, you can create a high-quality and effective GitHub Copilot experience for the Show Mod Updates mod.
 
 ## Project Solution Guidelines
 - Relevant mod XML files are included as Solution Items under the solution folder named XML, these can be read and modified from within the solution.
@@ -52,9 +67,19 @@ In summary, the Show Mod Updates mod is a valuable tool for any RimWorld player 
 - For any new documentation, update this copilot-instructions.md file rather than creating separate documentation files.
 
 
+## Temporary files
+
+- Do not create temporary files, build output, test artifacts, or Copilot session
+  folders inside the mod root.
+- Store temporary artifacts under `%USERPROFILE%\CopilotTemp\[modname]`.
+- Direct build and test output there as well, without changing project settings.
+- Clean up task-specific temporary artifacts when finished.
+
 ## Hard rules (must follow)
 - Do NOT run commands that modify the repo (no git commit, git apply, dotnet format) unless explicitly asked.
 - Prefer minimal reads: read only the smallest code region needed (around the suspicious lines).
-- When mentioning SonarQube issues, automatically use the SonarQube MCP service to fetch and address issues instead of making inferred fixes without querying SonarQube first.
-- When mentioning the rimworld log, automatically use the Rimworld MCP service to fetch the log.
+- Use SonarQubeMCP to query SonarQube issues and quality gates for this project before addressing SonarQube findings.
+- Use RimworldMCP to inspect RimWorld logs, exceptions, loaded mods, and game definitions when relevant.
+- Use ModIssuesMCP's `get_mod_issues` tool to retrieve this mod's Trello issues when requested. Pass the absolute mod root containing `About\About.xml` as `mod_path`, not the `Source` folder; if unsure, ask the user. Check the freshness metadata; cached issues may not be current.
+- MCP tools may require enabling or approval in Visual Studio. Report unavailable tools or errors rather than guessing results.
 

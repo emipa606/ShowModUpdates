@@ -6,7 +6,7 @@
     <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
     <DebugType>None</DebugType>
     <LangVersion>latest</LangVersion>
-    <FileVersion>1.7.0</FileVersion>
+    <FileVersion>1.7.2</FileVersion>
     <GenerateDependencyFile>false</GenerateDependencyFile>
     <AssemblyVersion>1.7</AssemblyVersion>
     <Product>Show Mod Updates</Product>
@@ -15,17 +15,17 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Krafs.Rimworld.Ref">
-      <Version>1.7.4981-unstable</Version>
+      <Version>*</Version>
       <ExcludeAssets>runtime</ExcludeAssets>
       <IncludeAssets>compile; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
     <PackageReference Include="Lib.Harmony">
-      <Version>3.0.0-rc.3</Version>
+      <Version>3.0.0-rc.13</Version>
       <ExcludeAssets>runtime</ExcludeAssets>
     </PackageReference>
     <PackageReference Include="Mlie_Rimworld_VersionFromManifest" Version="*" />
   </ItemGroup>
   <Target Name="KillRimWorld" BeforeTargets="Clean;Build">
-    <Exec Command="tasklist /FI &quot;IMAGENAME eq RimWorld.exe&quot; | find /I &quot;RimWorld.exe&quot; &lt;;nul &amp;&amp; taskkill /F /IM RimWorld.exe" IgnoreExitCode="true" />
+    <Exec Command="taskkill.exe /F /IM RimWorld.exe /T &gt;nul 2&gt;&amp;1" IgnoreExitCode="true" />
   </Target>
 </Project>

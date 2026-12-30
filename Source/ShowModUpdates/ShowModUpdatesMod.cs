@@ -49,9 +49,21 @@ internal class ShowModUpdatesMod : Mod
     {
         var listingStandard = new Listing_Standard();
         listingStandard.Begin(inRect);
-        if (listingStandard.ButtonText(ShowModUpdates.GetUpdatesString(), widthPct: 0.5f))
+        if (ShowModUpdates.ModUpdates.Any() || ShowModUpdates.GameUpdated)
         {
-            Find.WindowStack.Add(new Dialog_ModUpdates());
+            if (listingStandard.ButtonText(ShowModUpdates.GetUpdatesString(), widthPct: 0.5f))
+            {
+                Find.WindowStack.Add(new Dialog_ModUpdates());
+            }
+        }
+        else if (ShowModUpdates.NoExistingSave)
+        {
+            listingStandard.Label("SMU.LogSave".Translate());
+        }
+        else if (ShowModUpdates.FinishedLoading && ShowModUpdates.SelectedDate != default)
+        {
+            listingStandard.Label(
+                "SMU.LogMessageNone".Translate(ShowModUpdates.NiceDate(ShowModUpdates.SelectedDate)));
         }
 
         listingStandard.Gap();

@@ -43,7 +43,7 @@ public static class ShowModUpdates
     public static FileInfo CurrentSave;
     public static DateTime SelectedDate;
     public static bool FinishedLoading;
-    public static List<ModWithUpdateInfo> ModUpdates;
+    public static List<ModWithUpdateInfo> ModUpdates = [];
     private static readonly List<ModWithUpdateInfo> AllSeenMods = [];
     private static bool Scanning;
     private static CallResult<SteamUGCQueryCompleted_t> OnSteamUGCQueryCompletedCallResult;
